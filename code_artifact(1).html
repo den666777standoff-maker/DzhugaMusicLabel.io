@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДЖУГА МЬЮЗИК ЛЕЙБЛ | ГАД ДЭМ ДЖУГА</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts: Unbounded for aggressive underground display + Inter / JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Unbounded"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        acid: '#B8FF00',
+                        neonPink: '#FF2E93',
+                        iceCyan: '#00F0FF',
+                        darkBg: '#070709',
+                        cardBg: '#101014',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070709;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Grain / Noise overlay for underground grunge vibe */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Glitch effect for hero title */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #FF2E93;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00F0FF;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(-1px, 2px); }
+            60% { clip-path: inset(80% 0 5% 0); transform: translate(1px, -2px); }
+            80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); }
+            100% { clip-path: inset(30% 0 20% 0); transform: translate(2px, 1px); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+            25% { clip-path: inset(70% 0 15% 0); transform: translate(-2px, 1px); }
+            50% { clip-path: inset(30% 0 40% 0); transform: translate(1px, 2px); }
+            75% { clip-path: inset(50% 0 30% 0); transform: translate(-1px, -2px); }
+            100% { clip-path: inset(85% 0 5% 0); transform: translate(2px, 0); }
+        }
+
+        /* Marquee animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 18s linear infinite;
+        }
+
+        /* Equalizer bar animation */
+        .eq-bar {
+            transition: height 0.1s ease;
+        }
+
+        /* Neon glow button */
+        .btn-acid {
+            box-shadow: 0 0 20px rgba(184, 255, 0, 0.35);
+            transition: all 0.2s ease;
+        }
+        .btn-acid:hover {
+            box-shadow: 0 0 35px rgba(184, 255, 0, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8FF00;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-acid selection:text-black pb-28">
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-darkBg/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2 sm:gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-acid text-black flex items-center justify-center font-display font-black text-lg rotate-[-3deg] group-hover:rotate-6 transition-transform">
+                    Д
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-black text-sm sm:text-base tracking-tight text-white block">ДЖУГА</span>
+                    <span class="font-mono text-[10px] tracking-[0.2em] text-acid uppercase block">Music Label</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#home" class="hover:text-acid transition-colors">Главная</a>
+                <a href="#artists" class="hover:text-acid transition-colors">Артисты</a>
+                <a href="#releases" class="hover:text-acid transition-colors">Релизы</a>
+                <a href="#manifest" class="hover:text-acid transition-colors">Манифест</a>
+                <a href="#demo" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-acid hover:text-black border border-white/15 font-mono text-xs uppercase tracking-wider transition-all">
+                    Дропнуть демку
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-white/15 text-gray-200 hover:border-acid hover:text-acid" aria-label="Меню">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cardBg border-b border-white/10 px-4 py-4 space-y-3 text-sm">
+            <a href="#home" class="block py-2 text-gray-200 hover:text-acid">Главная</a>
+            <a href="#artists" class="block py-2 text-gray-200 hover:text-acid">Артисты</a>
+            <a href="#releases" class="block py-2 text-gray-200 hover:text-acid">Релизы</a>
+            <a href="#manifest" class="block py-2 text-gray-200 hover:text-acid">Манифест</a>
+            <a href="#demo" class="block py-2 px-3 rounded-lg bg-acid text-black font-mono text-center font-bold uppercase">Дропнуть демку</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 overflow-hidden">
+        <!-- Ambient Neon Blobs -->
+        <div class="absolute top-20 left-1/4 w-72 h-72 bg-acid/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-neonPink/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-iceCyan/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <!-- Producer Tag Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-acid/40 text-acid font-mono text-xs sm:text-sm uppercase tracking-widest mb-8">
+                <span class="w-2 h-2 rounded-full bg-acid animate-ping"></span>
+                <span>[producer tag]: «гад дэм джуга»</span>
+            </div>
+
+            <!-- Main Glitch Title -->
+            <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-8xl tracking-tighter leading-[0.95] text-white mb-6">
+                <span class="glitch" data-text="ДЖУГА">ДЖУГА</span><br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-acid via-iceCyan to-neonPink">МЬЮЗИК</span> ЛЕЙБЛ
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-gray-400 text-base sm:text-lg mb-10 leading-relaxed">
+                Андеграундный хип-хоп, перегруженный 808-й бас и ледяной байкальский саунд. Без цензуры, без правил, только чистый флекс и релизы.
+            </p>
+
+            <!-- Hero Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="#releases" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-acid text-black font-display font-bold text-sm uppercase tracking-wide btn-acid flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    Слушать релизы
+                </a>
+                <a href="#demo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-neonPink font-display font-bold text-sm uppercase tracking-wide transition-all">
+                    Вступить в лейбл
+                </a>
+            </div>
+
+            <!-- Hero Visual Equalizer -->
+            <div class="max-w-xl mx-auto bg-cardBg/80 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-3">
+                    <span>LIVE WAVE // 808 OVERDRIVE</span>
+                    <span id="heroEqStatus" class="text-acid">STANDBY</span>
+                </div>
+                <div id="heroEqualizer" class="flex items-end justify-between gap-1 sm:gap-1.5 h-16 px-1">
+                    <!-- Bars generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Divider -->
+    <div class="border-y border-white/10 bg-acid text-black py-3 overflow-hidden select-none">
+        <div class="animate-marquee font-display font-black text-sm sm:text-base tracking-wider uppercase whitespace-nowrap">
+            <span class="mx-6">★ ГАД ДЭМ ДЖУГА</span>
+            <span class="mx-6">★ LAPUDAI</span>
+            <span class="mx-6">★ ВАНЯ ШЛЕМ</span>
+            <span class="mx-6">★ BOSHMAK</span>
+            <span class="mx-6">★ BAIKAL SOUND 2026</span>
+            <span class="mx-6">★ OVERDRIVE BASS</span>
+            <span class="mx-6">★ ГАД ДЭМ ДЖУГА</span>
+            <span class="mx-6">★ LAPUDAI</span>
+            <span class="mx-6">★ ВАНЯ ШЛЕМ</span>
+            <span class="mx-6">★ BOSHMAK</span>
+            <span class="mx-6">★ BAIKAL SOUND 2026</span>
+            <span class="mx-6">★ OVERDRIVE BASS</span>
+        </div>
+    </div>
+
+    <!-- Artists Section -->
+    <section id="artists" class="py-20 sm:py-28 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <p class="font-mono text-acid text-xs uppercase tracking-[0.25em] mb-2">// РОСТЕР ЛЕЙБЛА</p>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white">АРТИСТЫ</h2>
+            </div>
+            <p class="text-gray-400 text-sm sm:text-base max-w-md">
+                Три резидента, которые двигают звук Джуги вперёд. Выбери артиста, чтобы открыть профиль и послушать его биты.
+            </p>
+        </div>
+
+        <div id="artistsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Releases / Interactive Beat Deck -->
+    <section id="releases" class="py-20 px-4 bg-cardBg/60 border-y border-white/10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-mono text-iceCyan text-xs uppercase tracking-[0.25em] mb-2">// СЛУШАЙ ПРЯМО СЕЙЧАС</p>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white mb-3">РЕЛИЗЫ</h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Врубай «народный сайфер» в один клик — трек закреплён в плеере.
+                </p>
+            </div>
+
+            <!-- Featured Release Card -->
+            <div class="mb-10 bg-gradient-to-br from-acid/10 via-cardBg to-neonPink/10 border border-acid/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_40px_rgba(184,255,0,0.08)]">
+                <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+                    <!-- Cover Art Container -->
+                    <div class="relative group w-64 h-64 sm:w-72 sm:h-72 shrink-0 rounded-2xl overflow-hidden border-2 border-acid/50 shadow-[0_0_30px_rgba(184,255,0,0.2)] cursor-pointer" onclick="selectAndPlayTrack(0)">
+                        <img src="https://sun9-15.vkuserphoto.ru/s/v1/ig2/VF48Pxssx2S6spcvCURXjLo8HUYekW6QYG_vB1iw3tZAuZg0EqMINFBgf5HBrBwFLxqQx3J_5hblz9jfv7Rrfuh8.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1024x1024&from=bu&u=OvjK7fswpIb1xShBl3It75n30QfndBxPeD2sw3PBrbc&cs=1024x0"
+                             alt="Обложка народный сайфер"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <!-- Play Overlay -->
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                            <span id="featuredPlayIcon" class="w-14 h-14 rounded-full bg-acid text-black flex items-center justify-center text-xl font-black shadow-lg">▶</span>
+                            <span id="featuredPlayText" class="font-mono text-xs font-bold text-white uppercase tracking-wider">PLAY РЕЛИЗ</span>
+                        </div>
+                        <!-- Top Badges -->
+                        <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-acid/50 font-mono text-[10px] font-bold text-acid uppercase tracking-wider">
+                            NEW SINGLE
+                        </div>
+                        <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-white text-black font-mono text-[9px] font-black uppercase tracking-tighter border border-black/20">
+                            EXPLICIT CONTENT
+                        </div>
+                        <!-- Bottom Credit -->
+                        <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm font-mono text-[10px] text-white/90">lapudai, Ваня Шлем, Boshmak</span>
+                        </div>
+                    </div>
+
+                    <!-- Release Info -->
+                    <div class="text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-acid/15 border border-acid/40 text-acid font-mono text-xs uppercase tracking-widest mb-4">
+                            <span class="w-2 h-2 rounded-full bg-acid animate-pulse"></span>
+                            <span>FEATURED DROP // ПОСЛЕДНИЙ РЕЛИЗ</span>
+                        </div>
+                        <h3 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-2">
+                            народный сайфер
+                        </h3>
+                        <p class="font-mono text-sm text-iceCyan mb-4">
+                            lapudai, Ваня Шлем, Boshmak
+                        </p>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
+                            Флагманский сингл лейбла. Перегруженный 808-й бас, хрустящие хай-хэты и фирменный продакшн с ледяным байкальским вайбом. Кликай на обложку или жми кнопку ниже, чтобы врубить прямо сейчас.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <button onclick="selectAndPlayTrack(0)" class="px-7 py-3.5 rounded-xl bg-acid text-black font-display font-bold text-sm uppercase tracking-wide btn-acid flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                Слушать сингл
+                            </button>
+                            <span id="audioSourceBadge" class="px-3.5 py-2.5 rounded-xl bg-black/50 border border-acid/60 font-mono text-xs text-acid">
+                                MASTER MP3
+                            </span>
+                        </div>
+
+                        <!-- Release Time & Volume Sliders -->
+                        <div class="mt-6 pt-5 border-t border-white/10 space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between font-mono text-xs text-gray-400 mb-1.5">
+                                    <span>ВРЕМЯ ТРЕКА</span>
+                                    <span><span id="releaseCurrentTime" class="text-white">0:00</span> / <span id="releaseDuration">0:00</span></span>
+                                </div>
+                                <input id="releaseSeekSlider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка трека"
+                                    class="w-full h-2 rounded-lg bg-white/15 accent-[#B8FF00] cursor-pointer">
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <button id="releaseMuteBtn" type="button" class="font-mono text-xs text-gray-300 hover:text-acid uppercase shrink-0" aria-label="Выключить/включить звук">
+                                    🔊 ГРОМКОСТЬ
+                                </button>
+                                <input id="releaseVolumeSlider" type="range" min="0" max="1" value="0.9" step="0.01" aria-label="Громкость релиза"
+                                    class="w-full max-w-xs h-2 rounded-lg bg-white/15 accent-[#B8FF00] cursor-pointer">
+                                <span id="releaseVolumeLabel" class="font-mono text-xs text-acid w-11 text-right shrink-0">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trackListContainer" class="space-y-4">
+                <!-- Track rows populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifest Section -->
+    <section id="manifest" class="py-20 px-4 max-w-4xl mx-auto text-center">
+        <p class="font-mono text-neonPink text-xs uppercase tracking-[0.25em] mb-3">// МАНИФЕСТ</p>
+        <h2 class="font-display font-black text-3xl sm:text-5xl text-white mb-6">БАЙКАЛЬСКИЙ ВАЙБ.<br>ЧИСТЫЙ ПЕРЕГРУЗ.</h2>
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+            Джуга — это не просто лейбл, а состояние. Ледяная вода, хрустящий снег под кроссами, 808-й бас в наушниках и ноль компромиссов со звуком.
+        </p>
+    </section>
+
+    <!-- Demo Submission Section -->
+    <section id="demo" class="py-20 px-4 max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+            <p class="font-mono text-acid text-xs uppercase tracking-[0.25em] mb-2">// ПОПАСТЬ В РОСТЕР</p>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-white mb-3">ДРОПНУТЬ ДЕМКУ</h2>
+            <p class="text-gray-400 text-sm">Засылай свой трек или бит — заявки летят на andrejcenkodanil14@gmail.com.</p>
+        </div>
+
+        <form id="demoForm" class="bg-cardBg border border-white/10 rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block font-mono text-xs text-gray-400 uppercase mb-2">Никнейм *</label>
+                    <input type="text" id="demoName" required placeholder="Например: MC Baikal"
+                        class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-acid transition-colors">
+                </div>
+                <div>
+                    <label class="block font-mono text-xs text-gray-400 uppercase mb-2">Telegram / Контакт *</label>
+                    <input type="text" id="demoContact" required placeholder="@username"
+                        class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-acid transition-colors">
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-mono text-xs text-gray-400 uppercase mb-2">Ссылка на трек (SoundCloud / Я.Диск / TG) *</label>
+                <input type="url" id="demoLink" required placeholder="https://soundcloud.com/..."
+                    class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-acid transition-colors">
+            </div>
+
+            <div>
+                <label class="block font-mono text-xs text-gray-400 uppercase mb-2">Комментарий / Стиль</label>
+                <textarea id="demoNote" rows="3" placeholder="Опиши вайб или с кем из ростера хочешь фит..."
+                    class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-acid transition-colors resize-none"></textarea>
+            </div>
+
+            <button id="demoSubmitBtn" type="submit" class="w-full py-4 rounded-xl bg-neonPink hover:bg-pink-500 disabled:opacity-60 text-white font-display font-bold text-sm uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(255,46,147,0.35)]">
+                Отправить в Джуга Лейбл
+            </button>
+
+            <!-- Confirmation / Error Message -->
+            <div id="demoSuccess" class="hidden p-4 rounded-xl bg-acid/15 border border-acid text-acid font-mono text-sm text-center">
+                ✓ Демка улетела в штаб ДЖУГА! Гад дэм, скоро послушаем.
+            </div>
+            <div id="demoError" class="hidden p-4 rounded-xl bg-neonPink/15 border border-neonPink text-neonPink font-mono text-sm text-center">
+                ✕ Не удалось отправить заявку. Проверь ссылку или попробуй ещё раз.
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-display font-black text-white text-sm tracking-wide">
+                © 2026 <span class="text-acid">ДЖУГА</span> МЬЮЗИК ЛЕЙБЛ
+            </div>
+            <div class="font-mono text-xs text-gray-500">
+                LAPUDAI • ВАНЯ ШЛЕМ • BOSHMAK // ГАД ДЭМ ДЖУГА
+            </div>
+        </div>
+    </footer>
+
+    <!-- Artist Profile Modal -->
+    <div id="artistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-lg bg-cardBg border border-white/20 rounded-2xl overflow-hidden shadow-2xl">
+            <button id="closeModalBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-acid hover:text-black border border-white/20 flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <div id="modalContent">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cover Art Lightbox Modal -->
+    <div id="coverLightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="closeCoverLightbox()">
+        <div class="relative max-w-xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeCoverLightbox()" class="absolute -top-12 right-0 w-9 h-9 rounded-full bg-white/10 hover:bg-acid hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors" aria-label="Закрыть">
+                ✕
+            </button>
+            <img id="lightboxImg" src="https://sun9-15.vkuserphoto.ru/s/v1/ig2/VF48Pxssx2S6spcvCURXjLo8HUYekW6QYG_vB1iw3tZAuZg0EqMINFBgf5HBrBwFLxqQx3J_5hblz9jfv7Rrfuh8.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1024x1024&from=bu&u=OvjK7fswpIb1xShBl3It75n30QfndBxPeD2sw3PBrbc&cs=1024x0" alt="Обложка релиза" class="w-full h-auto rounded-2xl border-2 border-acid/60 shadow-[0_0_40px_rgba(184,255,0,0.3)]">
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Audio Mini-Player -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-cardBg/95 backdrop-blur-xl border-t border-white/15 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Current Track Info -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="playerArt" class="w-11 h-11 rounded-lg bg-acid text-black font-display font-black flex items-center justify-center shrink-0 text-sm overflow-hidden border border-white/15">
+                    Д
+                </div>
+                <div class="min-w-0">
+                    <div id="playerTitle" class="font-display font-bold text-sm text-white truncate">Выбери трек</div>
+                    <div id="playerArtist" class="font-mono text-xs text-acid truncate">ДЖУГА МЬЮЗИК</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="prevTrackBtn" class="p-2 text-gray-400 hover:text-white transition-colors" aria-label="Предыдущий">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="playPauseBtn" class="w-11 h-11 rounded-full bg-acid text-black flex items-center justify-center hover:scale-105 transition-transform shadow-[0_0_15px_rgba(184,255,0,0.4)]" aria-label="Играть / Пауза">
+                    <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button id="nextTrackBtn" class="p-2 text-gray-400 hover:text-white transition-colors" aria-label="Следующий">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+            </div>
+
+            <!-- Mini Seek + Eq -->
+            <div class="hidden sm:flex items-center gap-3 min-w-[190px]">
+                <input id="miniSeekSlider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка в плеере"
+                    class="w-28 h-1.5 rounded-lg bg-white/15 accent-[#B8FF00] cursor-pointer">
+                <div id="miniEqualizer" class="flex items-end gap-0.5 h-6 w-14">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA: Artists & Tracks ---
+        const artists = [
+            {
+                id: 'lapudai',
+                name: 'lapudai',
+                role: 'Продюссер / звукарь',
+                accent: '#00F0FF',
+                accentClass: 'text-iceCyan border-iceCyan/40',
+                badgeBg: 'bg-iceCyan text-black',
+                photo: 'https://sun9-83.vkuserphoto.ru/s/v1/ig2/uWgFGofgAi-f4Yy2ZAFlpJxRqIbgPx6h1gzIUWxpai-oKF6dGO8EiD55MTGluiGYKJ_I_ggS42SDLJB_V4eDjCkK.jpg?quality=95&as=32x30,48x46,72x68,108x103,160x152,240x228,360x342,480x456,540x514,592x563&from=bu&u=YBHOVKQCmR0JkodjkRvau_CI6JdoBYEWbA8DjKtSemA&cs=592x0',
+                tag: 'PROD / MIX',
+                bio: 'Андрейченко Данил Андреевич (родился 3 июня 2009 года) – российский рэп исполнитель из Иркутской области. Свой творческий путь начал в 2020 году.',
+                stats: { releases: 7, style: 'Wave', city: 'Иркутская обл.' },
+                tracks: [0]
+            },
+            {
+                id: 'vanya-shlem',
+                name: 'Ваня Шлем',
+                role: 'Исполнитель джуга',
+                accent: '#B8FF00',
+                accentClass: 'text-acid border-acid/40',
+                badgeBg: 'bg-acid text-black',
+                photo: 'https://sun9-50.vkuserphoto.ru/s/v1/ig2/Y_8XkGhOlvYbDyT75cFjGqdz70N1Wr39rqT5jyJSPu5WNsdGRLr79du6Kurl38WbMsJTKyi99eQ2zahBpeNKy3_T.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,864x1152&from=bu&u=Ld5Ud-lZw8WE_ZHSIZI47rDbx5hAXJ7kg8cGP7FSi3Q&cs=864x0',
+                tag: 'ДЖУГА',
+                bio: 'Тарасов Иван Романович - российский рэп исполнитель. Пулеметчик на диване.',
+                stats: { releases: 12, style: 'Trap', city: 'Байкал' },
+                tracks: [0]
+            },
+            {
+                id: 'boshmak',
+                name: 'Boshmak',
+                role: 'Исполнитель джуга',
+                accent: '#FF2E93',
+                accentClass: 'text-neonPink border-neonPink/40',
+                badgeBg: 'bg-neonPink text-white',
+                photo: 'https://sun9-8.vkuserphoto.ru/s/v1/ig2/15VexXbq_wrh38_zdJO8zXO69CjZ8uiqiYXn8U89SOwfw4VvBU7x8IFOTj5QxNosEkB8kIElfRByKsMd3NidJ0wgOmtZmw.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&u=uKngZJsIaGWEZ8lnbNgpZ7AiM1rVrd_hZbhq295rgpY&cs=1920x0',
+                tag: 'ДЖУГА',
+                bio: 'Фёдоров Матвей Владимирович (родился 6 июня 2009 года) – российский рэп исполнитель с Иркутской области. Участник и создатель таких релизов как: РОМА ГИМН, РОМА ГИМН 2, Я играю Фри-фаер, народный сайфер и др.',
+                stats: { releases: 9, style: '808', city: 'Иркутская обл.' },
+                tracks: [0]
+            }
+        ];
+
+        const tracks = [
+            {
+                id: 0,
+                title: 'народный сайфер',
+                artist: 'lapudai, Ваня Шлем, Boshmak',
+                color: '#B8FF00',
+                initials: 'ВШ',
+                cover: 'https://sun9-15.vkuserphoto.ru/s/v1/ig2/VF48Pxssx2S6spcvCURXjLo8HUYekW6QYG_vB1iw3tZAuZg0EqMINFBgf5HBrBwFLxqQx3J_5hblz9jfv7Rrfuh8.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1024x1024&from=bu&u=OvjK7fswpIb1xShBl3It75n30QfndBxPeD2sw3PBrbc&cs=1024x0',
+                genre: 'Trap / Overdrive'
+            }
+        ];
+
+        // --- RENDER: Artists Grid ---
+        const artistsGrid = document.getElementById('artistsGrid');
+        artistsGrid.innerHTML = artists.map(artist => `
+            <div class="group relative bg-cardBg border border-white/10 hover:border-white/30 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        ${artist.photo
+                            ? `<img src="${artist.photo}" alt="${artist.name}" class="w-16 h-16 rounded-2xl object-cover border-2 shadow-lg" style="border-color: ${artist.accent}" onerror="this.outerHTML='<div class=&quot;w-16 h-16 rounded-2xl ${artist.badgeBg} font-display font-black text-2xl flex items-center justify-center shadow-lg&quot;>${artist.name.slice(0, 2).toUpperCase()}</div>'">`
+                            : `<div class="w-16 h-16 rounded-2xl ${artist.badgeBg} font-display font-black text-2xl flex items-center justify-center shadow-lg">${artist.name.slice(0, 2).toUpperCase()}</div>`
+                        }
+                        <span class="px-3 py-1 rounded-full border ${artist.accentClass} bg-black/40 font-mono text-[10px] uppercase tracking-widest">
+                            ${artist.tag}
+                        </span>
+                    </div>
+                    <h3 class="font-display font-black text-2xl text-white mb-1">${artist.name}</h3>
+                    <p class="font-mono text-xs text-gray-400 mb-4">${artist.role}</p>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">${artist.bio}</p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                    <span class="font-mono text-xs text-gray-500">${artist.stats.releases} релизов</span>
+                    <button onclick="openArtistModal('${artist.id}')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-acid hover:text-black text-white font-mono text-xs font-bold uppercase transition-all">
+                        Профиль →
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        // --- RENDER: Releases / Track List ---
+        const trackListContainer = document.getElementById('trackListContainer');
+        function renderTrackList() {
+            trackListContainer.innerHTML = tracks.map((track, idx) => {
+                const isActive = idx === currentTrackIndex && isPlaying;
+                return `
+                <div class="flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${isActive ? 'bg-white/10 border-acid' : 'bg-black/40 border-white/10 hover:border-white/25'}" onclick="selectAndPlayTrack(${idx})">
+                    <div class="flex items-center gap-4 min-w-0">
+                        <button class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 font-display font-black text-sm transition-transform hover:scale-105" style="background-color: ${track.color}; color: #070709;">
+                            ${isActive ? '❚❚' : '▶'}
+                        </button>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-base sm:text-lg text-white truncate">${track.title}</div>
+                            <div class="font-mono text-xs text-gray-400 truncate">${track.artist} • ${track.genre}</div>
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-4 shrink-0">
+                        <span class="font-mono text-xs ${isActive ? 'text-acid font-bold' : 'text-gray-500'}">${isActive ? 'PLAYING' : 'MASTER MP3'}</span>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // --- MODAL LOGIC ---
+        const artistModal = document.getElementById('artistModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function openArtistModal(artistId) {
+            const artist = artists.find(a => a.id === artistId);
+            if (!artist) return;
+
+            const artistTracks = artist.tracks.map(i => tracks[i]);
+            modalContent.innerHTML = `
+                <div class="p-6 sm:p-8" style="background: linear-gradient(135deg, ${artist.accent}18 0%, #101014 60%);">
+                    <div class="flex items-center gap-4 mb-5">
+                        ${artist.photo
+                            ? `<img src="${artist.photo}" alt="${artist.name}" class="w-20 h-20 rounded-2xl object-cover border-2 shrink-0 shadow-lg" style="border-color: ${artist.accent}">`
+                            : `<div class="w-20 h-20 rounded-2xl ${artist.badgeBg} font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-lg">${artist.name.slice(0, 2).toUpperCase()}</div>`
+                        }
+                        <div>
+                            <div class="inline-block px-3 py-1 rounded-full border ${artist.accentClass} font-mono text-[10px] uppercase tracking-widest mb-2">
+                                ${artist.tag} // ДЖУГА РОСТЕР
+                            </div>
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-white leading-tight">${artist.name}</h3>
+                            <p class="font-mono text-xs text-gray-400">${artist.role}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">${artist.bio}</p>
+                    
+                    <div class="grid grid-cols-3 gap-3 mb-6 font-mono text-xs">
+                        <div class="p-3 rounded-xl bg-black/50 border border-white/10 text-center">
+                            <span class="block text-white font-bold text-base">${artist.stats.releases}</span>
+                            <span class="text-gray-500">Релизов</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/50 border border-white/10 text-center">
+                            <span class="block text-white font-bold text-base">${artist.stats.style}</span>
+                            <span class="text-gray-500">Стиль</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/50 border border-white/10 text-center">
+                            <span class="block text-white font-bold text-base">${artist.stats.city}</span>
+                            <span class="text-gray-500">Локация</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-5">
+                        <p class="font-mono text-xs text-gray-400 uppercase mb-3">Демо-треки:</p>
+                        ${artistTracks.map(t => `
+                            <button onclick="selectAndPlayTrack(${t.id}); closeArtistModal();" class="w-full flex items-center justify-between p-3 rounded-xl bg-black/60 hover:bg-white/10 border border-white/15 transition-colors text-left">
+                                <div>
+                                    <div class="font-display font-bold text-sm text-white">${t.title}</div>
+                                    <div class="font-mono text-[11px] text-gray-400">${t.genre}</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-acid text-black font-mono text-xs font-bold">▶ PLAY</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            artistModal.classList.remove('hidden');
+            artistModal.classList.add('flex');
+        }
+
+        function closeArtistModal() {
+            artistModal.classList.add('hidden');
+            artistModal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeArtistModal);
+        artistModal.addEventListener('click', (e) => {
+            if (e.target === artistModal) closeArtistModal();
+        });
+
+        // --- EQUALIZERS INIT & ANIMATION ---
+        const heroEqualizer = document.getElementById('heroEqualizer');
+        const miniEqualizer = document.getElementById('miniEqualizer');
+        const heroEqStatus = document.getElementById('heroEqStatus');
+
+        function buildEqualizer(container, count) {
+            if (!container) return [];
+            container.innerHTML = '';
+            const bars = [];
+            for (let i = 0; i < count; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'eq-bar flex-1 rounded-t-sm bg-acid';
+                bar.style.height = '18%';
+                container.appendChild(bar);
+                bars.push(bar);
+            }
+            return bars;
+        }
+
+        const heroBars = buildEqualizer(heroEqualizer, 24);
+        const miniBars = buildEqualizer(miniEqualizer, 10);
+
+        function animateEqualizers(active) {
+            heroBars.forEach(bar => {
+                bar.style.height = active ? `${15 + Math.random() * 85}%` : '18%';
+            });
+            miniBars.forEach(bar => {
+                bar.style.height = active ? `${20 + Math.random() * 80}%` : '22%';
+            });
+            if (heroEqStatus) {
+                heroEqStatus.textContent = active ? 'PLAYING // LIVE' : 'STANDBY';
+            }
+        }
+
+        // --- FIXED MP3 AUDIO PLAYER ---
+        let isPlaying = false;
+        let currentTrackIndex = 0;
+        const defaultTrackUrl = 'https://www.image2url.com/r2/default/audio/1798004516674-678da935-839d-4a2e-bf81-772732892476.mp3';
+        const customAudio = new Audio(defaultTrackUrl);
+        customAudio.preload = 'metadata';
+        customAudio.volume = 0.9;
+        let eqAnimInterval = null;
+        let isSeeking = false;
+
+        const audioSourceBadge = document.getElementById('audioSourceBadge');
+        const releaseSeekSlider = document.getElementById('releaseSeekSlider');
+        const miniSeekSlider = document.getElementById('miniSeekSlider');
+        const releaseCurrentTime = document.getElementById('releaseCurrentTime');
+        const releaseDuration = document.getElementById('releaseDuration');
+        const releaseVolumeSlider = document.getElementById('releaseVolumeSlider');
+        const releaseVolumeLabel = document.getElementById('releaseVolumeLabel');
+        const releaseMuteBtn = document.getElementById('releaseMuteBtn');
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function syncTimeUI() {
+            const dur = Number.isFinite(customAudio.duration) ? customAudio.duration : 0;
+            const cur = Number.isFinite(customAudio.currentTime) ? customAudio.currentTime : 0;
+
+            if (releaseDuration) releaseDuration.textContent = formatTime(dur);
+            if (releaseCurrentTime) releaseCurrentTime.textContent = formatTime(cur);
+
+            if (!isSeeking) {
+                const maxVal = dur > 0 ? dur : 100;
+                if (releaseSeekSlider) {
+                    releaseSeekSlider.max = String(maxVal);
+                    releaseSeekSlider.value = String(cur);
+                }
+                if (miniSeekSlider) {
+                    miniSeekSlider.max = String(maxVal);
+                    miniSeekSlider.value = String(cur);
+                }
+            }
+        }
+
+        function setVolume(vol) {
+            const clamped = Math.max(0, Math.min(1, Number(vol)));
+            customAudio.volume = clamped;
+            customAudio.muted = clamped === 0;
+            if (releaseVolumeSlider) releaseVolumeSlider.value = String(clamped);
+            if (releaseVolumeLabel) releaseVolumeLabel.textContent = `${Math.round(clamped * 100)}%`;
+            if (releaseMuteBtn) {
+                releaseMuteBtn.textContent = clamped === 0 ? '🔇 ТИШИНА' : '🔊 ГРОМКОСТЬ';
+            }
+        }
+
+        function bindSeekSlider(slider) {
+            if (!slider) return;
+            slider.addEventListener('pointerdown', () => { isSeeking = true; });
+            slider.addEventListener('input', () => {
+                isSeeking = true;
+                const val = Number(slider.value);
+                if (releaseCurrentTime) releaseCurrentTime.textContent = formatTime(val);
+                if (releaseSeekSlider && releaseSeekSlider !== slider) releaseSeekSlider.value = slider.value;
+                if (miniSeekSlider && miniSeekSlider !== slider) miniSeekSlider.value = slider.value;
+            });
+            const commitSeek = () => {
+                const targetTime = Number(slider.value);
+                if (Number.isFinite(customAudio.duration) && customAudio.duration > 0) {
+                    customAudio.currentTime = Math.max(0, Math.min(customAudio.duration, targetTime));
+                }
+                isSeeking = false;
+                syncTimeUI();
+            };
+            slider.addEventListener('change', commitSeek);
+            slider.addEventListener('pointerup', commitSeek);
+        }
+
+        bindSeekSlider(releaseSeekSlider);
+        bindSeekSlider(miniSeekSlider);
+
+        if (releaseVolumeSlider) {
+            releaseVolumeSlider.addEventListener('input', (e) => setVolume(e.target.value));
+        }
+
+        let lastNonZeroVolume = 0.9;
+        if (releaseMuteBtn) {
+            releaseMuteBtn.addEventListener('click', () => {
+                if (customAudio.volume > 0) {
+                    lastNonZeroVolume = customAudio.volume;
+                    setVolume(0);
+                } else {
+                    setVolume(lastNonZeroVolume || 0.9);
+                }
+            });
+        }
+
+        customAudio.addEventListener('loadedmetadata', syncTimeUI);
+        customAudio.addEventListener('durationchange', syncTimeUI);
+        customAudio.addEventListener('timeupdate', syncTimeUI);
+
+        customAudio.addEventListener('ended', () => {
+            stopBeat();
+            customAudio.currentTime = 0;
+            syncTimeUI();
+        });
+        customAudio.addEventListener('error', () => {
+            console.warn('Не удалось загрузить аудио по ссылке.');
+            if (audioSourceBadge) {
+                audioSourceBadge.textContent = 'ОШИБКА ЗАГРУЗКИ MP3';
+                audioSourceBadge.classList.remove('border-acid/60', 'text-acid');
+                audioSourceBadge.classList.add('border-neonPink/60', 'text-neonPink');
+            }
+            stopBeat();
+        });
+
+        function startBeat() {
+            if (eqAnimInterval) {
+                clearInterval(eqAnimInterval);
+                eqAnimInterval = null;
+            }
+            isPlaying = true;
+            if (!customAudio.src) {
+                customAudio.src = defaultTrackUrl;
+            }
+
+            customAudio.play().catch(err => {
+                console.warn('Audio play error:', err);
+                if (audioSourceBadge) {
+                    audioSourceBadge.textContent = 'НАЖМИ PLAY ЕЩЁ РАЗ';
+                    audioSourceBadge.classList.remove('border-acid/60', 'text-acid');
+                    audioSourceBadge.classList.add('border-neonPink/60', 'text-neonPink');
+                }
+                stopBeat();
+            });
+
+            eqAnimInterval = setInterval(() => animateEqualizers(true), 140);
+            updatePlayerUI();
+            renderTrackList();
+        }
+
+        function stopBeat() {
+            if (eqAnimInterval) {
+                clearInterval(eqAnimInterval);
+                eqAnimInterval = null;
+            }
+            customAudio.pause();
+            isPlaying = false;
+            animateEqualizers(false);
+            updatePlayerUI();
+            renderTrackList();
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                stopBeat();
+            } else {
+                startBeat();
+            }
+        }
+
+        function selectAndPlayTrack(index) {
+            currentTrackIndex = 0;
+            if (isPlaying) {
+                stopBeat();
+            } else {
+                startBeat();
+            }
+        }
+
+        // --- PLAYER UI ---
+        const playerArt = document.getElementById('playerArt');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerArtist = document.getElementById('playerArtist');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const prevTrackBtn = document.getElementById('prevTrackBtn');
+        const nextTrackBtn = document.getElementById('nextTrackBtn');
+
+        function updatePlayerUI() {
+            const track = tracks[currentTrackIndex];
+            if (!track) return;
+
+            if (playerArt) {
+                if (track.cover) {
+                    playerArt.innerHTML = `<img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover">`;
+                } else {
+                    playerArt.textContent = track.initials || 'Д';
+                }
+            }
+            if (playerTitle) playerTitle.textContent = track.title;
+            if (playerArtist) playerArtist.textContent = track.artist;
+
+            if (isPlaying) {
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            } else {
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            }
+
+            const featuredPlayIcon = document.getElementById('featuredPlayIcon');
+            const featuredPlayText = document.getElementById('featuredPlayText');
+            if (featuredPlayIcon && featuredPlayText) {
+                if (isPlaying) {
+                    featuredPlayIcon.textContent = '❚❚';
+                    featuredPlayText.textContent = 'ПАУЗА';
+                } else {
+                    featuredPlayIcon.textContent = '▶';
+                    featuredPlayText.textContent = 'PLAY РЕЛИЗ';
+                }
+            }
+        }
+
+        // --- COVER LIGHTBOX ---
+        const coverLightbox = document.getElementById('coverLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        function openCoverLightbox(src) {
+            lightboxImg.src = src;
+            coverLightbox.classList.remove('hidden');
+            coverLightbox.classList.add('flex');
+        }
+        function closeCoverLightbox() {
+            coverLightbox.classList.add('hidden');
+            coverLightbox.classList.remove('flex');
+        }
+
+        playPauseBtn.addEventListener('click', togglePlay);
+        prevTrackBtn.addEventListener('click', () => {
+            currentTrackIndex = 0;
+            if (isPlaying) startBeat(); else updatePlayerUI();
+            renderTrackList();
+        });
+        nextTrackBtn.addEventListener('click', () => {
+            currentTrackIndex = 0;
+            if (isPlaying) startBeat(); else updatePlayerUI();
+            renderTrackList();
+        });
+
+        // --- MOBILE MENU ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- DEMO FORM SUBMIT (EMAIL VIA FORMSUBMIT + OPTIONAL TELEGRAM PROXY) ---
+        const DEMO_EMAIL = 'andrejcenkodanil14@gmail.com';
+        const DEMO_FORM_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(DEMO_EMAIL)}`;
+        const TELEGRAM_PROXY_URL = ''; // Например: 'https://your-worker.workers.dev/demo'
+
+        const demoForm = document.getElementById('demoForm');
+        const demoSuccess = document.getElementById('demoSuccess');
+        const demoError = document.getElementById('demoError');
+        const demoSubmitBtn = document.getElementById('demoSubmitBtn');
+
+        if (demoForm && demoSuccess && demoError) {
+            demoForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                demoSuccess.classList.add('hidden');
+                demoError.classList.add('hidden');
+
+                const name = document.getElementById('demoName').value.trim();
+                const contact = document.getElementById('demoContact').value.trim();
+                const link = document.getElementById('demoLink').value.trim();
+                const note = document.getElementById('demoNote').value.trim();
+
+                const payload = {
+                    _subject: `Новая демка в ДЖУГА МЬЮЗИК ЛЕЙБЛ — ${name}`,
+                    _template: 'table',
+                    label: 'ДЖУГА МЬЮЗИК ЛЕЙБЛ',
+                    name,
+                    contact,
+                    link,
+                    note,
+                    createdAt: new Date().toISOString()
+                };
+
+                demoSubmitBtn.disabled = true;
+                const prevBtnText = demoSubmitBtn.textContent;
+                demoSubmitBtn.textContent = 'Отправляем...';
+
+                try {
+                    const requests = [
+                        fetch(DEMO_FORM_ENDPOINT, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        })
+                    ];
+
+                    if (TELEGRAM_PROXY_URL) {
+                        requests.push(
+                            fetch(TELEGRAM_PROXY_URL, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json'
+                                },
+                                body: JSON.stringify(payload)
+                            })
+                        );
+                    }
+
+                    const results = await Promise.all(requests);
+                    const allOk = results.every(res => res.ok);
+                    if (!allOk) {
+                        throw new Error('One of the endpoints returned a non-OK status');
+                    }
+
+                    demoSuccess.textContent = `✓ Демка улетела на ${DEMO_EMAIL}! Гад дэм, скоро послушаем.`;
+                    demoSuccess.classList.remove('hidden');
+                    demoForm.reset();
+                } catch (err) {
+                    console.warn('Demo submit error:', err);
+                    demoError.textContent = '✕ Не удалось отправить заявку. Проверь почту/спам или попробуй ещё раз.';
+                    demoError.classList.remove('hidden');
+                } finally {
+                    demoSubmitBtn.disabled = false;
+                    demoSubmitBtn.textContent = prevBtnText;
+                }
+            });
+        }
+
+        // Initial render
+        setVolume(0.9);
+        syncTimeUI();
+        updatePlayerUI();
+        renderTrackList();
+    </script>
+</body>
+</html>
